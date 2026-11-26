@@ -1,0 +1,62 @@
+manifest_version: 2
+api_version: 1
+name: comfyui-hermes
+version: 0.1.0
+description: >-
+  Real ComfyUI tools for Hermes on Duckets' Mac Studio: server status, start,
+  stop, image generation (Qwen Image 2.1 Turbo), video generation (MiniMax H3
+  with the v4 Turbo LoRA) and model listing, all against the live local
+  install on port 8188. The plugin encodes the one supported launch method
+  (~/Documents/comfy/ComfyUI served by ~/ComfyUI/.venv/bin/python with stdin
+  from /dev/null) so the server can never be started the wrong way; comfy-cli
+  is never used.
+author: duckets
+license: MIT
+kind: standalone
+requires_hermes: ">=0.22.2"
+tags:
+  - comfyui
+  - image-generation
+  - video-generation
+  - local-ai
+  - mac-studio
+provides_tools:
+  - comfyui_status
+  - comfyui_start
+  - comfyui_stop
+  - comfyui_generate_image
+  - comfyui_generate_video
+  - comfyui_models
+provides_hooks: []
+requires_env: []
+config_schema:
+  base_url:
+    type: str
+    default: http://127.0.0.1:8188
+    label: ComfyUI base URL
+    description: Loopback ComfyUI endpoint on this Mac.
+  auto_start:
+    type: bool
+    default: true
+    label: Auto-start server for generation
+    description: When a generation tool runs and the server is down, start it the supported way instead of failing.
+  default_width:
+    type: int
+    default: 1024
+    label: Default image width
+    description: Used by comfyui_generate_image when width is not given.
+  default_height:
+    type: int
+    default: 1024
+    label: Default image height
+    description: Used by comfyui_generate_image when height is not given.
+  generation_timeout_s:
+    type: int
+    default: 1200
+    label: Generation timeout (s)
+    description: How long a generation tool waits for a prompt to finish before reporting a timeout.
+  startup_timeout_s:
+    type: int
+    default: 90
+    label: Startup timeout (s)
+    description: How long comfyui_start waits for the server to answer after launching.
